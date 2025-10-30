@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>مفاجأة ♥</title>
+  <style>
+    *{box-sizing:border-box;}
+    body{
+      font-family:"Tahoma",Arial;
+      margin:0;
+      height:100vh;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:radial-gradient(circle at top,#a423a4,#4a1c78 80%);
+      color:white;
+      position:relative;
+    }
+
+    /* الخلفية المتحركة */
+    .float{
+      position:absolute;
+      width:40px;
+      height:40px;
+      background-repeat:no-repeat;
+      background-size:contain;
+      opacity:0.8;
+      animation: floatUp 12s linear infinite;
+    }
+    @keyframes floatUp{
+      0%{transform:translateY(100vh) scale(0.8) rotate(0deg);opacity:0;}
+      20%{opacity:0.9;}
+      100%{transform:translateY(-10vh) scale(1.2) rotate(360deg);opacity:0;}
+    }
+
+    #lock,#content{
+      z-index:2;
+      background:rgba(255,255,255,0.1);
+      backdrop-filter:blur(8px);
+      border-radius:20px;
+      padding:25px 40px;
+      text-align:center;
+      box-shadow:0 0 25px rgba(255,0,150,0.2);
+      max-width:720px;
+      max-height:90vh;
+      overflow-y:auto;
+    }
+
+    input{
+      padding:10px;
+      border-radius:8px;
+      border:none;
+      margin-top:12px;
+      width:60%;
+      text-align:center;
+      background:rgba(255,255,255,0.2);
+      color:white;
+      outline:none;
+    }
+
+    button{
+      padding:10px 16px;
+      margin:8px;
+      border-radius:8px;
+      border:none;
+      cursor:pointer;
+      background:#ff3399;
+      color:white;
+      font-weight:bold;
+      transition:0.3s;
+    }
+    button:hover{background:#ff66b3;}
+
+    .heart{font-size:56px;margin-bottom:8px;animation:pulse 1.5s infinite alternate;}
+    @keyframes pulse{
+      from{transform:scale(1);}
+      to{transform:scale(1.2);}
+    }
+
+    /* شبكة الصور والفيديو */
+    .media-grid{
+      display:grid;
+      grid-template-columns:repeat(2, 1fr);
+      gap:10px;
+      justify-items:center;
+      margin-top:20px;
+    }
+
+    .media-grid img,
+    .media-grid video{
+      width:100%;
+      max-width:180px;
+      border-radius:15px;
+      object-fit:cover;
+      box-shadow:0 0 10px rgba(255,255,255,0.2);
+      transition:transform 0.4s;
+    }
+
+    .media-grid img:hover,
+    .media-grid video:hover{
+      transform:scale(1.05);
+    }
+
+    audio{display:none;}
+
+    /* الرسالة */
+    .message-box{
+      margin-top:30px;
+      padding:20px;
+      background:linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,192,203,0.2));
+      border:1px solid rgba(255,255,255,0.3);
+      border-radius:16px;
+      box-shadow:0 0 20px rgba(255,105,180,0.3);
+      color:#ffeaf3;
+      line-height:1.8;
+      animation: fadeSlide 1.5s ease forwards;
+      opacity:0;
+      transform:translateY(20px);
+    }
+
+    @keyframes fadeSlide{
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .message-box h2{
+      color:#ff9fcf;
+      margin-bottom:8px;
+      font-size:20px;
+    }
+
+    .message-box p{
+      margin:0;
+      font-size:16px;
+      text-align:center;
+      white-space:pre-line;
+    }
+
+    /* في الشاشات الكبيرة (كمبيوتر) نخلي الصور والفيديو أكبر شوية */
+    @media (min-width:768px){
+      .media-grid{
+        grid-template-columns:repeat(3, 1fr);
+      }
+      .media-grid img,
+      .media-grid video{
+        max-width:200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    const shapes = [
+      'https://cdn-icons-png.flaticon.com/512/2107/2107952.png',
+      'https://cdn-icons-png.flaticon.com/512/2107/2107952.png',
+      'https://cdn-icons-png.flaticon.com/512/2107/2107952.png',
+    //   'https://cdn-icons-png.flaticon.com/512/2917/2917993.png',
+      'https://cdn-icons-png.flaticon.com/512/833/833472.png',
+      'https://cdn-icons-png.flaticon.com/512/833/833472.png',
+      'https://cdn-icons-png.flaticon.com/512/833/833472.png',
+    //   'https://cdn-icons-png.flaticon.com/512/616/616408.png'
+    ];
+    for(let i=0;i<20;i++){
+      const el = document.createElement('div');
+      el.className='float';
+      el.style.left=Math.random()*100+'vw';
+      el.style.animationDelay=(Math.random()*10)+'s';
+      el.style.animationDuration=(10+Math.random()*10)+'s';
+      el.style.backgroundImage=`url(${shapes[Math.floor(Math.random()*shapes.length)]})`;
+      el.style.width=el.style.height=(30+Math.random()*40)+'px';
+      document.body.appendChild(el);
+    }
+  </script>
+
+  <div id="lock">
+    <h2>أدخل كلمة السر عشان تشوف المفاجأة 💌</h2>
+    <input id="pw" type="password" placeholder="كلمة السر" />
+    <div>
+      <button onclick="check()">افتح المفاجأة</button>
+      <button onclick="hint()">تلميح؟</button>
+    </div>
+    <p id="msg" style="color:#ff8fa3;margin-top:10px"></p>
+  </div>
+
+  <div id="content" style="display:none;">
+<audio src="Albumaty.Com.Ahmed.Batshan.Nos.Gwaza.mp3" loop autoplay controls ></audio>
+
+    <div class="heart">❤️</div>
+    <p style="color:#ffe6f0;">حبيت أقولك إنك أغلى حاجة في حياتي 💖<br>ودي شوية لحظات وصور بنحبها سوا 🌹</p>
+
+    <div class="media-grid">
+      <!-- صور -->
+      <img src="WhatsApp Image 2025-08-15 at 16.28.06_2609653f.jpg" alt="صورة 1">
+      <img src="WhatsApp Image 2025-08-15 at 16.28.06_341a49ac.jpg" alt="صورة 1">
+      <img src="wash.jpg" alt="صورة 1">
+      <img src="bdon.jpg" alt="صورة 1">
+      <img src="WhatsApp Image 2025-08-15 at 16.28.06_2609653f.jpg" alt="صورة 1">
+      <img src="WhatsApp Image 2025-08-16 at 00.20.59_90ede3e1.jpg" alt="صورة 3">
+      <img src="WhatsApp Image 2025-08-15 at 16.28.07_b5cc63a2.jpg" alt="صورة 4">
+
+      <!-- فيديوهات -->
+      <video src="WhatsApp Video 2025-10-20 at 13.43.23_6c5910d7.mp4" controls muted autoplay loop></video>
+      <video src="WhatsApp Video 2025-10-22 at 15.00.49_a3c81e31.mp4" controls muted autoplay loop></video>
+      <video src="WhatsApp Video 2025-10-19 at 12.16.33_98bd320e.mp4" controls muted autoplay loop></video>
+      <video src="WhatsApp Video 2025-10-23 at 14.11.27_461e3662.mp4" controls muted autoplay loop></video>
+       <video src="WhatsApp Video 2025-10-09 at 12.00.42_53f4cbaf.mp4" controls muted autoplay loop></video>
+
+    </div>
+    
+    <!-- الرسالة -->
+    <div class="message-box">
+  <h2>من قلبي ليكي يا أجمل حاجة في حياتي 💌</h2>
+  <p>
+    مريوم ❤️  
+    عارفة يعني إيه وجودك  
+    يعني ضحكة قلبي، ودفا أيامي، والسبب اللي بيخليني أحب الدنيا كل يوم أكتر 🌷  
+    من أول مرة شُفتك وأنا قلبي اختارك من غير ما أفكر
+    اختارك تكوني راحته، وضحكته، وكل تفاصيله الحلوة 💞  
+    يمكن الكلام ميكفيش يوصفك 
+    بس كل نبضة في قلبي بتنادي باسمك، وكل نظرة في عيني فيها صورتك 💖  
+    انتي مش مجرد حب… إنتي الحكاية اللي عمري كله مستنيها ✨  
+
+    وعايزك تعرفي إن مفيش يوم يعدي إلا وأنا بحبك أكتر من اللي قبله
+    بحبك في كل حالة في كل لحظة وفي كل نفس بعيشه ❤️‍🔥  
+
+    <br><br>
+    <strong>حبيبك اللي عمره ما هيشوف في الدنيا غيرك 💞</strong>
+  </p>
+</div>
+
+
+    <p style="margin-top:18px;color:#ffb3d1;">حبكك ي روح قلبي</p>
+    <p><strong>مريوم 💖</strong></p>
+  </div>
+
+  <script>
+    const PASSWORD = "بحبك";
+    function check(){
+      const v = document.getElementById('pw').value.trim();
+      if(v === PASSWORD){
+        document.getElementById('lock').style.display='none';
+        document.getElementById('content').style.display='block';
+        document.getElementById('music').play();
+      } else {
+        document.getElementById('msg').textContent = 'كلمة السر غلط ي عيوني، جربي تاني 😉';
+      }
+    }
+    function hint(){
+      alert('تلميح: يمكن تكوني كلمة بتحبيها ❤️');
+    }
+  </script>
+</body>
+</html>
